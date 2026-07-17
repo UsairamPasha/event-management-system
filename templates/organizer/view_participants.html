@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Participants 🐉</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/organizer.css') }}">
+</head>
+<body class="organizer-page">
+
+    <div class="login-wrapper">
+
+        <h1 class="page-title">Participants 🐉</h1>
+
+        <div class="dashboard-card">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in registrations %}
+                    <tr>
+                        <td>{{ r.user_id }}</td>
+                        <td>{{ r.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="auth-links" style="margin-top:25px;">
+            <a href="{{ url_for('organizer_dashboard') }}">Back to Dashboard 🐉</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+/* =========================
+   GLOBAL RESET 🐉
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: #fff;
+}
+
+/* =========================
+   BODY 🐉
+========================= */
+body.register-page {
+    background: radial-gradient(circle at center, #0d0d0d, #1a1a1a);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Dragon fire overlay */
+body.register-page::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/dragon_fire.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.08;
+    z-index: 0;
+}
+
+/* =========================
+   WRAPPER 🐉
+========================= */
+.login-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* =========================
+   PAGE TITLE 🐉
+========================= */
+.page-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #ff3300;
+    text-shadow: 0 0 15px #ff0000, 0 0 30px #660000;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+/* =========================
+   REGISTRATION CARD 🐉
+========================= */
+.login-card {
+    width: 100%;
+    background: rgba(25, 25, 25, 0.95);
+    padding: 50px 40px;
+    border-radius: 30px;
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.7s ease;
+}
+
+/* =========================
+   FLASH MESSAGES 🐉
+========================= */
+.flash-messages {
+    width: 100%;
+    list-style: none;
+    margin-bottom: 20px;
+    color: #ff6666;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* =========================
+   FORM 🐉
+========================= */
+.register-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.register-form input {
+    width: 100%;
+    padding: 18px 20px;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    border: 2px solid #660000;
+    background: #1a1a1a;
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.register-form input:focus {
+    border-color: #ff3300;
+    box-shadow: 0 0 0 5px rgba(255, 51, 0, 0.3);
+    background: #2b2b2b;
+}
+
+/* =========================
+   BUTTON 🐉
+========================= */
+.btn-register {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff3333, #990000);
+    color: #fff;
+    text-shadow: 0 0 5px #660000;
+    transition: all 0.3s ease;
+}
+
+.btn-register:hover {
+    background: linear-gradient(135deg, #990000, #ff3333);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 20px #ff3300;
+}
+
+/* =========================
+   LINKS 🐉
+========================= */
+.auth-links {
+    margin-top: 20px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.auth-links a {
+    color: #ff6666;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth-links a:hover {
+    text-shadow: 0 0 8px #ff1a1a;
+}
+
+/* =========================
+   ANIMATION 🐉
+========================= */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   RESPONSIVE 🐉
+========================= */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 35px 25px;
+    }
+    .page-title {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+    .register-form input {
+        font-size: 1rem;
+        padding: 15px 18px;
+    }
+    .btn-register {
+        font-size: 1rem;
+        padding: 15px;
+    }
+}

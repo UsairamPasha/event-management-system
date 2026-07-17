@@ -1,0 +1,133 @@
+/* =========================
+   GLOBAL RESET 🐉
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: #fff;
+}
+
+/* =========================
+   BODY 🐉
+========================= */
+body {
+    background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 80px;
+}
+
+/* =========================
+   PAGE TITLE 🐉
+========================= */
+h1 {
+    font-size: 3rem;
+    color: #ff3300;
+    text-shadow: 2px 2px 10px #660000;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 50px;
+}
+
+/* =========================
+   CARDS CONTAINER 🐉
+========================= */
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+   flex-wrap: wrap;
+    width: 90%;
+    max-width: 1200px;
+}
+
+/* =========================
+   CARD STYLES 🐉
+========================= */
+.card {
+    flex: 1 1 250px;
+    max-width: 300px;
+    height: 180px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+    display: flex;
+   flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    border: 2px solid #660000;
+    text-align: center;
+    padding: 20px;
+    
+}
+
+.card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #ff3300;
+    text-shadow: 1px 1px 5px #660000;
+    
+}
+
+.card p {
+    font-size: 1rem;
+    color: #ccc;
+}
+
+/* =========================
+   HOVER EFFECT 🐉
+========================= */
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 40px rgba(255, 51, 0, 0.8), 0 0 80px rgba(255, 0, 0, 0.4) inset;
+    border-color: #ff3300;
+}
+
+/* =========================
+   FULL SCREEN BUTTON-LIKE FEEL 🐉
+========================= */
+.card a {
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================
+   RESPONSIVE 🐉
+========================= */
+@media (max-width: 1000px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+    p {
+        font-size: 1rem;
+    }
+    .card {
+        width: 90%;
+        max-width: 280px;
+        height: 150px;
+    }
+    .card h2 {
+        font-size: 1.5rem;
+    }
+}

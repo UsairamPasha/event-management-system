@@ -1,0 +1,228 @@
+/* =========================
+   GLOBAL RESET 🐉
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: #fff;
+}
+
+/* =========================
+   BODY 🐉
+========================= */
+body.user-page {
+    background: radial-gradient(circle at center, #0a0a0a, #121212);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+body.user-page::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/dragon_fire_green.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.08;
+    z-index: 0;
+}
+
+/* Wrapper */
+.login-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Page Title */
+.page-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #33ff99;
+    text-shadow: 0 0 15px #00cc66, 0 0 30px #004422;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+/* Login Card */
+.login-card {
+    width: 100%;
+    background: rgba(20, 20, 20, 0.95);
+    padding: 50px 40px;
+    border-radius: 30px;
+    box-shadow: 0 0 40px rgba(51, 255, 153, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.7s ease;
+}
+
+/* Flash messages */
+.flash-messages {
+    width: 100%;
+    list-style: none;
+    margin-bottom: 20px;
+    color: #33ff99;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Form */
+.admin-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-form input {
+    width: 100%;
+    padding: 18px 20px;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    border: 2px solid #006644;
+    background: #1a1a1a;
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.admin-form input:focus {
+    border-color: #33ff99;
+    box-shadow: 0 0 0 5px rgba(51, 255, 153, 0.3);
+    background: #2b2b2b;
+}
+
+/* Button */
+.btn-admin {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #33ff99, #007744);
+    color: #fff;
+    text-shadow: 0 0 5px #004422;
+    transition: all 0.3s ease;
+}
+
+.btn-admin:hover {
+    background: linear-gradient(135deg, #007744, #33ff99);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 20px #33ff99;
+}
+
+/* Links */
+.auth-links {
+    margin-top: 20px;
+    font-size: 1rem;
+}
+
+.auth-links a {
+    color: #33ff99;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth-links a:hover {
+    text-shadow: 0 0 8px #33ff99;
+}
+
+/* Animation */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 35px 25px;
+    }
+    .page-title {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+    .admin-form input {
+        font-size: 1rem;
+        padding: 15px 18px;
+    }
+    .btn-admin {
+        font-size: 1rem;
+        padding: 15px;
+    }
+}
+
+/* Dashboard Card */
+.dashboard-card {
+    width: 90vmax;
+    background: rgba(20, 20, 20, 0.95);
+    border-radius: 25px;
+    padding: 30px;
+    margin-top: 20px;
+    box-shadow: 0 0 40px rgba(51, 255, 153, 0.6);
+    overflow-x: auto;
+}
+
+/* Table */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(51, 255, 153, 0.3);
+}
+
+.admin-table th {
+    background: rgba(51, 255, 153, 0.2);
+    text-shadow: 0 0 5px #33ff99;
+}
+
+.admin-table tr:hover {
+    background: rgba(51, 255, 153, 0.1);
+}
+
+.admin-table a {
+    color: #33ff99;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-table a:hover {
+    text-shadow: 0 0 8px #33ff99;
+}
+
+/* Welcome Text */
+.welcome-text {
+    color: #ccc;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* Subtitles for sections */
+.sub-title {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #33ff99;
+    text-align: center;
+    text-shadow: 0 0 5px #00cc66;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Management System - Select Role</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+
+<h1>Event Management System</h1>
+<p>Select your role to login</p>
+
+<div class="container">
+    <a href="{{ url_for('admin_login') }}">
+        <div class="card">
+            <h2>Admin</h2>
+            <p>System management & control</p>
+        </div>
+        
+    </a>
+
+    <a href="{{ url_for('organizer_login') }}">
+        <div class="card">
+            <h2>Organizer</h2>
+            <p>Create and manage events</p>
+        </div>
+    </a>
+
+    <a href="{{ url_for('user_login') }}">
+        <div class="card">
+            <h2>User</h2>
+            <p>View and register for events</p>
+        </div>
+    </a>
+</div>
+
+</body>
+</html>

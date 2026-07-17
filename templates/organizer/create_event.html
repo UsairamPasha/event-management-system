@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Event 🐉</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/organizer.css') }}">
+</head>
+<body class="organizer-page">
+
+    <div class="login-wrapper">
+
+        <h1 class="page-title">Create Event 🐉</h1>
+
+        <form method="POST" class="admin-form">
+            <input type="text" name="title" placeholder="Event Title" required>
+            <textarea name="description" placeholder="Description" rows="4" required></textarea>
+            <input type="date" name="date" required>
+            <input type="time" name="time" required>
+            <input type="text" name="venue" placeholder="Venue" required>
+            <input type="number" name="budget" placeholder="Budget" required>
+            <button type="submit" class="btn-admin">Create Event 🐉</button>
+        </form>
+
+        <div class="auth-links">
+            <a href="{{ url_for('organizer_dashboard') }}">Back to Dashboard 🐉</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Organizer Dashboard 🐉</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/organizer.css') }}">
+</head>
+<body class="organizer-page">
+
+    <div class="login-wrapper">
+
+        <h1 class="page-title">Organizer Dashboard 🐉</h1>
+        <p class="welcome-text">Welcome, {{ session.name }}</p>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flash-messages">
+            {% for msg in messages %}
+                <li>{{ msg }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+        {% endwith %}
+        <div class="admin-btn-div">
+            <a href="{{ url_for('create_event') }}" class="btn-admin" >Create New Event 🐉</a>
+        </div>
+
+        <div class="dashboard-card">
+            
+
+            <br>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Venue</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event.title }}</td>
+                        <td>{{ event.date }} {{ event.time }}</td>
+                        <td>{{ event.venue }}</td>
+                        <td>
+                            <a href="{{ url_for('view_participants', event_id=event.id) }}">View 🐉</a> |
+                            <a href="{{ url_for('delete_event', event_id=event.id) }}">Delete 🐉</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="auth-links" style="margin-top:25px;">
+            <a href="{{ url_for('login_landing') }}">Logout 🐉</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

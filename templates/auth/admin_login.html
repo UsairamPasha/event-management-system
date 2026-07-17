@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login 🐉</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-page">
+
+    <div class="login-wrapper">
+
+        <!-- Epic Title -->
+        <h1 class="page-title">Admin Login 🐉</h1>
+
+        <!-- Login Card -->
+        <div class="login-card">
+           
+
+            <form method="POST" class="admin-form">
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+
+
+                 {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <ul >
+                {% for msg in messages %}
+                <p style="color: white; text-align: center;" >{{ msg }}</p>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% endwith %}
+            
+
+
+                <button type="submit" class="btn-admin">Login 🐉</button>
+            </form>
+                
+            <div class="auth-links">
+                <a href="">Admin already registered by default</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

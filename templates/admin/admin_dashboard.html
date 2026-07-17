@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard 🐉</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-page">
+
+    <div class="login-wrapper">
+
+        <!-- Title -->
+        <h1 class="page-title">Admin Dashboard 🐉</h1>
+        <p class="welcome-text">Welcome, {{ session.name }}</p>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flash-messages">
+            {% for msg in messages %}
+                <li>{{ msg }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+        {% endwith %}
+
+        <!-- User Table -->
+        <div class="dashboard-card">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.role }}</td>
+                        <td>{{ "Active" if user.is_active else "Inactive" }}</td>
+                        <td>
+                            {% if user.role == 'user' %}
+                                <a href="{{ url_for('promote_user', user_id=user.id) }}">Promote 🐉</a>
+                            {% endif %}
+                            |
+                            <a href="{{ url_for('toggle_user', user_id=user.id) }}">
+                                {{ "Deactivate" if user.is_active else "Activate" }}
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="auth-links" style="margin-top: 25px;">
+            <a href="{{ url_for('login_landing') }}">Logout 🐉</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

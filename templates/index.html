@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+</head>
+<body>
+
+<header>
+    <h1>Event Management System</h1>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('login_landing') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Plan, Organize & Manage Events Efficiently</h2>
+    <p>
+        A centralized platform designed to simplify event planning, coordination, and participation.
+        Manage events, track registrations, and stay informed through role-based dashboards
+        for administrators, organizers, and users.
+    </p>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>Event Creation</h3>
+        <p>Create and manage events with complete details including schedule, venue, and budget.</p>
+    </div>
+
+
+<div class="feature-card">
+    <h3>Role-Based Access</h3>
+    <p>Separate dashboards for Admins, Organizers, and Users to ensure secure access.</p>
+</div>
+
+<div class="feature-card">
+    <h3>Participant Management</h3>
+    <p>Track registrations, manage attendees, and monitor event participation.</p>
+</div>
+
+<div class="feature-card">
+    <h3>Notifications</h3>
+    <p>Receive real-time notifications for event updates and important actions.</p>
+</div>
+
+
+</section>
+
+<footer>
+    &copy; 2026 Event Management System | Academic Project
+</footer>
+
+</body>
+</html>

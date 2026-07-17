@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard 🐉</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+<body class="user-page">
+
+<div class="login-wrapper">
+
+    <h1 class="page-title">User Dashboard 🐉</h1>
+    <p class="welcome-text">Welcome, {{ session.name }}</p>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <ul class="flash-messages">
+        {% for msg in messages %}
+        <li>{{ msg }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Available Events -->
+    <div class="dashboard-card">
+        <h2 class="sub-title">Available Events 🐉</h2>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>{{ event.title }}</td>
+                    <td>{{ event.date }} {{ event.time }}</td>
+                    <td>{{ event.venue }}</td>
+                    <td><a href="{{ url_for('register_event', event_id=event.id) }}">Register 🐉</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Your Registrations -->
+    <div class="dashboard-card">
+        <h2 class="sub-title">Your Registrations 🐉</h2>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in registrations %}
+                <tr>
+                    <td>{{ r.event_id }}</td>
+                    <td>{{ r.status }}</td>
+                    <td>
+                        {% if r.status == 'registered' %}
+                        <a href="{{ url_for('cancel_registration', reg_id=r.id) }}">Cancel 🐉</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="auth-links" style="margin-top: 20px;">
+        <a href="{{ url_for('login_landing') }}">Logout 🐉</a>
+    </div>
+
+</div>
+
+</body>
+</html>
